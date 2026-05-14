@@ -1,0 +1,122 @@
+[
+  {
+    "service": "AWS S3",
+    "cnames": ["s3.amazonaws.com"],
+    "fingerprint": "The specified bucket does not exist",
+    "takeover": true
+  },
+  {
+    "service": "GitHub Pages",
+    "cnames": ["github.io"],
+    "fingerprint": "There isn't a GitHub Pages site here",
+    "takeover": true
+  },
+  {
+    "service": "Heroku",
+    "cnames": ["herokuapp.com", "herokussl.com"],
+    "fingerprint": "No such app",
+    "takeover": true
+  },
+  {
+    "service": "Azure Web App",
+    "cnames": ["azurewebsites.net", "cloudapp.net", "trafficmanager.net"],
+    "fingerprint": "404 Web Site not found",
+    "takeover": true
+  },
+  {
+    "service": "Shopify",
+    "cnames": ["myshopify.com"],
+    "fingerprint": "Sorry, this shop is currently unavailable",
+    "takeover": true
+  },
+  {
+    "service": "Fastly",
+    "cnames": ["fastly.net"],
+    "fingerprint": "Fastly error: unknown domain",
+    "takeover": true
+  },
+  {
+    "service": "Pantheon",
+    "cnames": ["pantheonsite.io"],
+    "fingerprint": "The gods are wise, but do not know of the site which you seek",
+    "takeover": true
+  },
+  {
+    "service": "Tumblr",
+    "cnames": ["tumblr.com"],
+    "fingerprint": "Whatever you were looking for doesn't currently exist at this address",
+    "takeover": true
+  },
+  {
+    "service": "WordPress.com",
+    "cnames": ["wordpress.com"],
+    "fingerprint": "Do you want to register",
+    "takeover": true
+  },
+  {
+    "service": "Surge.sh",
+    "cnames": ["surge.sh"],
+    "fingerprint": "project not found",
+    "takeover": true
+  },
+  {
+    "service": "Fly.io",
+    "cnames": ["fly.dev", "edgeapp.net"],
+    "fingerprint": "404 Not Found",
+    "takeover": false
+  },
+  {
+    "service": "Cargo Collective",
+    "cnames": ["cargocollective.com"],
+    "fingerprint": "404 Not Found",
+    "takeover": true
+  },
+  {
+    "service": "Ghost",
+    "cnames": ["ghost.io"],
+    "fingerprint": "The thing you were looking for is no longer here",
+    "takeover": true
+  },
+  {
+    "service": "Netlify",
+    "cnames": ["netlify.app", "netlify.com"],
+    "fingerprint": "Not Found - Request ID",
+    "takeover": true
+  },
+  {
+    "service": "Vercel",
+    "cnames": ["vercel.app", "now.sh"],
+    "fingerprint": "The deployment could not be found",
+    "takeover": true
+  },
+  {
+    "service": "Bitbucket",
+    "cnames": ["bitbucket.io"],
+    "fingerprint": "Repository not found",
+    "takeover": true
+  },
+  {
+    "service": "Unbounce",
+    "cnames": ["unbouncepages.com"],
+    "fingerprint": "The requested URL was not found on this server",
+    "takeover": true
+  },
+  {
+    "service": "Zendesk",
+    "cnames": ["zendesk.com"],
+    "fingerprint": "Help Center Closed",
+    "takeover": true
+  },
+  {
+    "service": "Readme.io",
+    "cnames": ["readme.io"],
+    "fingerprint": "Project doesnt exist",
+    "takeover": true
+  },
+  {
+    "service": "HubSpot",
+    "cnames": ["sites.hubspot.net"],
+    "fingerprint": "does not exist",
+    "takeover": false
+  }
+]

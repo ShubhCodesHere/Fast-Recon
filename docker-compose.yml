@@ -1,0 +1,17 @@
+services:
+  fast-recon:
+    build: .
+    image: fast-recon:latest
+    container_name: fast-recon
+    ports:
+      - "8787:8787"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./seeds.txt:/app/seeds.txt
+      - recon-output:/app/output
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
+volumes:
+  recon-output:

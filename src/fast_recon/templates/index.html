@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Fast-Recon Framework | @Shubhhacksu</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0e;--card:#111118;--card2:#16161e;--border:#1e1e2a;--red:#e63946;--red-dim:rgba(230,57,70,.12);--red-glow:rgba(230,57,70,.25);--text:#c8c8d0;--dim:#555568;--white:#eee;--mono:'JetBrains Mono',monospace;--sans:'Inter',sans-serif;--green:#22c55e;--yellow:#eab308;--radius:8px}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+
+nav{padding:16px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:36px;height:36px;border-radius:6px}
+.brand h1{font-size:17px;font-weight:700;color:var(--white)}
+.brand h1 b{color:var(--red)}
+.brand-sub{font-size:11px;color:var(--dim);font-family:var(--mono)}
+.nav-r{display:flex;align-items:center;gap:12px}
+.nav-r a{color:var(--dim);font-size:12px;text-decoration:none;transition:.2s}
+.nav-r a:hover{color:var(--red)}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+
+.scope{margin:24px 0;padding:20px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)}
+.scope-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.scope-title{font-size:14px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
+.scope-btns{display:flex;gap:8px}
+.btn{font-family:var(--sans);font-size:12px;font-weight:600;padding:7px 16px;border-radius:6px;cursor:pointer;transition:.2s;border:1px solid var(--red);color:var(--red);background:transparent}
+.btn:hover{background:var(--red);color:#fff}
+.btn-fill{background:var(--red);color:#fff;border-color:var(--red)}
+.btn-fill:hover{background:#c1121f}
+.btn-sm{padding:5px 12px;font-size:11px}
+
+.target-bar{display:flex;align-items:center;gap:10px}
+.target-bar select{flex:1;background:var(--bg);border:1px solid var(--border);color:var(--red);font-family:var(--mono);font-size:14px;padding:10px 14px;border-radius:6px;outline:none}
+.target-bar select:focus{border-color:var(--red)}
+
+.modal-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:100;display:none;align-items:center;justify-content:center}
+.modal-bg.show{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:28px;width:420px;max-width:90vw}
+.modal h3{font-size:15px;margin-bottom:16px;color:var(--white)}
+.modal input{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:13px;padding:10px 14px;border-radius:6px;outline:none;margin-bottom:14px}
+.modal input:focus{border-color:var(--red)}
+.modal-btns{display:flex;gap:8px;justify-content:flex-end}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;text-align:center}
+.stat-n{font-size:28px;font-weight:700;font-family:var(--mono);color:var(--red)}
+.stat-n.g{color:var(--green)}
+.stat-n.y{color:var(--yellow)}
+.stat-l{font-size:11px;color:var(--dim);margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+
+.actions{display:flex;gap:10px;margin:20px 0}
+.action-btn{flex:1;padding:10px;text-align:center;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--red);font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+.action-btn:hover{border-color:var(--red);background:var(--red-dim)}
+.action-btn.running{color:var(--yellow);border-color:rgba(234,179,8,.3)}
+
+.section-title{font-size:14px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin:28px 0 14px;display:flex;align-items:center;gap:8px}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:24px}
+.tool{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;transition:.2s}
+.tool:hover{border-color:rgba(230,57,70,.3)}
+.tool-name{font-size:14px;font-weight:700;color:var(--red);margin-bottom:6px}
+.tool-desc{font-size:11px;color:var(--dim);line-height:1.5;margin-bottom:12px;min-height:32px}
+.tool-stat{font-size:12px;color:var(--text);font-family:var(--mono);margin-bottom:10px}
+.tool-btns{display:flex;gap:6px}
+
+.panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:20px;overflow:hidden}
+.panel-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.panel-head h3{font-size:13px;font-weight:600;color:var(--white)}
+.panel-count{font-size:11px;font-family:var(--mono);color:var(--red);background:var(--red-dim);padding:2px 10px;border-radius:20px}
+
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:10px 18px;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border);font-weight:600}
+td{padding:10px 18px;font-size:12px;border-bottom:1px solid var(--border)}
+tr:last-child td{border:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+.tag{font-size:10px;font-weight:600;padding:3px 8px;border-radius:4px;font-family:var(--mono);text-transform:uppercase}
+.tag-takeover{background:rgba(230,57,70,.15);color:var(--red)}
+.tag-bucket{background:rgba(234,179,8,.15);color:var(--yellow)}
+.tag-service{background:rgba(34,197,94,.15);color:var(--green)}
+a.link{color:var(--red);text-decoration:none;font-family:var(--mono);font-size:12px}
+a.link:hover{text-decoration:underline}
+
+.sub-list{max-height:380px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.sub-row{padding:8px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.sub-row:hover{background:rgba(255,255,255,.02)}
+.sub-host{font-family:var(--mono);color:var(--text)}
+.sub-meta{color:var(--dim);font-size:11px}
+
+.tabs{display:flex;gap:2px;margin-bottom:16px}
+.tab{padding:8px 18px;font-size:12px;font-weight:600;border:none;background:var(--card);color:var(--dim);cursor:pointer;border-radius:6px 6px 0 0;font-family:var(--sans);transition:.2s}
+.tab:hover{color:var(--text)}
+.tab.on{background:var(--card2);color:var(--red);border-bottom:2px solid var(--red)}
+.tabpage{display:none}.tabpage.on{display:block}
+
+.empty{padding:40px;text-align:center;color:var(--dim);font-size:13px}
+footer{padding:20px 0;text-align:center;color:var(--dim);font-size:11px;border-top:1px solid var(--border);margin-top:20px}
+footer b{color:var(--red)}
+.search-bar{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:12px;padding:8px 14px;border-radius:6px;outline:none;margin-bottom:0}
+.search-bar:focus{border-color:var(--red)}
+.panel-actions{display:flex;gap:6px;align-items:center}
+.chk{width:14px;height:14px;accent-color:var(--red);cursor:pointer;margin-right:8px;vertical-align:middle}
+.sub-row{padding:8px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;font-size:12px}
+.sub-row:hover{background:rgba(255,255,255,.02)}
+.sub-row .sub-host{flex:1;font-family:var(--mono);color:var(--text)}
+.sub-row .sub-meta{color:var(--dim);font-size:11px}
+.btn-danger{border-color:#991b1b;color:#fca5a5;background:rgba(153,27,27,.2)}
+.btn-danger:hover{background:#991b1b;color:#fff}
+.danger-zone{margin:24px 0;padding:20px;background:var(--card);border:1px solid #991b1b;border-radius:var(--radius)}
+.danger-zone h4{font-size:13px;color:#fca5a5;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}
+.danger-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+.danger-row span{font-size:12px;color:var(--dim)}
+@media(max-width:768px){.stats{grid-template-columns:repeat(2,1fr)}.tools{grid-template-columns:1fr}.actions{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="brand">
+    <img src="/static/logo.png" alt="logo">
+    <div><h1>FAST-<b>RECON</b></h1><div class="brand-sub">framework by @Shubhhacksu</div></div>
+  </div>
+  <div class="nav-r">
+    <span class="status-dot"></span>
+    <span style="font-size:12px;color:var(--dim)" id="lastScan">--</span>
+    <a href="https://github.com/Shubhhacksu" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="scope">
+  <div class="scope-top">
+    <span class="scope-title">Active Scope Target</span>
+    <div class="scope-btns">
+      <button class="btn btn-fill btn-sm" onclick="openAdd()">+ Add Scope Target</button>
+      <button class="btn btn-sm" onclick="removeTarget()">Remove Target</button>
+    </div>
+  </div>
+  <div class="target-bar">
+    <select id="targetSelect" onchange="switchTarget()"></select>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-n" id="sSubs">0</div><div class="stat-l">Subdomains</div></div>
+  <div class="stat"><div class="stat-n y" id="sFindings">0</div><div class="stat-l">Findings</div></div>
+  <div class="stat"><div class="stat-n g" id="sScans">0</div><div class="stat-l">Scans</div></div>
+  <div class="stat"><div class="stat-n" id="sDomains">0</div><div class="stat-l">Targets</div></div>
+</div>
+
+<div class="actions">
+  <button class="action-btn" id="btnScan" onclick="runScan()">Run Full Scan</button>
+  <button class="action-btn" onclick="switchTabTo('findings')">View Results</button>
+  <button class="action-btn" onclick="exportJson()">Export JSON</button>
+</div>
+
+<div class="section-title">Recon Modules</div>
+<div class="tools">
+  <div class="tool">
+    <div class="tool-name">Subfinder</div>
+    <div class="tool-desc">Passive subdomain enumeration using multiple sources.</div>
+    <div class="tool-stat">Subs: <span id="modSubs">0</span></div>
+    <div class="tool-btns"><button class="btn btn-sm btn-fill" onclick="runScan()">Scan</button><button class="btn btn-sm" onclick="switchTabTo('subdomains')">Results</button></div>
+  </div>
+  <div class="tool">
+    <div class="tool-name">Httpx Prober</div>
+    <div class="tool-desc">Probe live HTTP services, capture status codes and tech stacks.</div>
+    <div class="tool-stat">Live: <span id="modLive">0</span></div>
+    <div class="tool-btns"><button class="btn btn-sm btn-fill" onclick="runScan()">Scan</button><button class="btn btn-sm" onclick="filterFindings('service')">Results</button></div>
+  </div>
+  <div class="tool">
+    <div class="tool-name">Cloud Scanner</div>
+    <div class="tool-desc">Check S3, Azure Blob, GCP Buckets, Firebase for misconfigs.</div>
+    <div class="tool-stat">Buckets: <span id="modBucket">0</span></div>
+    <div class="tool-btns"><button class="btn btn-sm btn-fill" onclick="runScan()">Scan</button><button class="btn btn-sm" onclick="filterFindings('bucket')">Results</button></div>
+  </div>
+  <div class="tool">
+    <div class="tool-name">Takeover Detector</div>
+    <div class="tool-desc">CNAME resolution + fingerprint matching against 20 services.</div>
+    <div class="tool-stat">Vulns: <span id="modTakeover">0</span></div>
+    <div class="tool-btns"><button class="btn btn-sm btn-fill" onclick="runScan()">Scan</button><button class="btn btn-sm" onclick="filterFindings('takeover')">Results</button></div>
+  </div>
+  <div class="tool">
+    <div class="tool-name">Notifier</div>
+    <div class="tool-desc">Push alerts to Discord or Slack via webhooks in real-time.</div>
+    <div class="tool-stat">Webhook: <span style="color:var(--dim)">config.yaml</span></div>
+    <div class="tool-btns"><button class="btn btn-sm" disabled>Auto</button></div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab on" onclick="switchTab(this,'findings')">Findings</button>
+  <button class="tab" onclick="switchTab(this,'subdomains')">Subdomains</button>
+  <button class="tab" onclick="switchTab(this,'history')">Scan History</button>
+</div>
+
+<div id="p-findings" class="tabpage on">
+  <div class="panel">
+    <div class="panel-head"><h3>All Findings</h3><span class="panel-count" id="fCount">0</span></div>
+    <div id="fTable"><div class="empty">No findings yet. Run a scan.</div></div>
+  </div>
+</div>
+
+<div id="p-subdomains" class="tabpage">
+  <div class="panel">
+    <div class="panel-head">
+      <h3>Discovered Subdomains</h3>
+      <div class="panel-actions">
+        <span class="panel-count" id="subCnt">0</span>
+        <button class="btn btn-sm btn-danger" id="btnDelSubs" onclick="deleteSelectedSubs()" style="display:none">Delete Selected</button>
+      </div>
+    </div>
+    <div style="padding:10px 18px;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center">
+      <input type="checkbox" class="chk" id="chkAll" onchange="toggleAllSubs()">
+      <input class="search-bar" id="subSearch" placeholder="Search subdomains..." oninput="filterSubs()" style="margin:0">
+    </div>
+    <div class="sub-list" id="subList"><div class="empty">No subdomains yet.</div></div>
+  </div>
+</div>
+
+<div id="p-history" class="tabpage">
+  <div class="panel">
+    <div class="panel-head"><h3>Scan History</h3></div>
+    <div id="histList"><div class="empty">No scans yet.</div></div>
+  </div>
+</div>
+
+<div class="danger-zone">
+  <h4>Danger Zone</h4>
+  <div class="danger-row"><span>Delete all subdomains for current target</span><button class="btn btn-sm btn-danger" onclick="deleteDomainData()">Delete Domain Data</button></div>
+  <div class="danger-row"><span>Purge ALL data (subdomains + scan files)</span><button class="btn btn-sm btn-danger" onclick="purgeAll()">Purge Everything</button></div>
+</div>
+
+<footer>FAST-RECON FRAMEWORK &mdash; built by <b>@Shubhhacksu</b></footer>
+</div>
+
+<div class="modal-bg" id="addModal">
+  <div class="modal">
+    <h3>Add Scope Target</h3>
+    <input id="newDomain" placeholder="example.com" onkeydown="if(event.key==='Enter')addTarget()">
+    <div class="modal-btns">
+      <button class="btn btn-sm" onclick="closeAdd()">Cancel</button>
+      <button class="btn btn-sm btn-fill" onclick="addTarget()">Add Target</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let activeTarget='';
+let allFindings=[];
+
+function openAdd(){document.getElementById('addModal').classList.add('show');document.getElementById('newDomain').focus()}
+function closeAdd(){document.getElementById('addModal').classList.remove('show')}
+
+async function addTarget(){
+  const d=document.getElementById('newDomain').value.trim().toLowerCase();
+  if(!d)return;
+  await fetch('/api/targets/add',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({domain:d})});
+  document.getElementById('newDomain').value='';
+  closeAdd();
+  loadTargets();
+}
+
+async function removeTarget(){
+  if(!activeTarget)return;
+  if(!confirm('Remove '+activeTarget+'?'))return;
+  await fetch('/api/targets/remove',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({domain:activeTarget})});
+  loadTargets();
+}
+
+async function loadTargets(){
+  const res=await fetch('/api/targets');
+  const targets=await res.json();
+  const sel=document.getElementById('targetSelect');
+  sel.innerHTML='';
+  if(!targets.length){sel.innerHTML='<option>-- no targets --</option>';activeTarget='';return}
+  targets.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;sel.appendChild(o)});
+  if(!activeTarget||!targets.includes(activeTarget))activeTarget=targets[0];
+  sel.value=activeTarget;
+}
+
+function switchTarget(){activeTarget=document.getElementById('targetSelect').value;loadAll()}
+
+async function runScan(){
+  if(!activeTarget){alert('Add a target first');return}
+  const btn=document.getElementById('btnScan');
+  btn.classList.add('running');btn.textContent='Scanning...';
+  await fetch('/api/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({domain:activeTarget})});
+  pollScan();
+}
+
+function pollScan(){
+  const iv=setInterval(async()=>{
+    const res=await fetch('/api/scan/status');
+    const st=await res.json();
+    if(st[activeTarget]!=='running'){
+      clearInterval(iv);
+      const btn=document.getElementById('btnScan');
+      btn.classList.remove('running');btn.textContent='Run Full Scan';
+      loadAll();
+    }
+  },3000);
+}
+
+async function loadStats(){
+  const res=await fetch('/api/stats');
+  const d=await res.json();
+  document.getElementById('sSubs').textContent=d.subdomains;
+  document.getElementById('sFindings').textContent=d.total_findings;
+  document.getElementById('sScans').textContent=d.total_scans;
+  document.getElementById('sDomains').textContent=d.domains;
+  document.getElementById('lastScan').textContent='Last: '+d.last_scan;
+  document.getElementById('modSubs').textContent=d.subdomains;
+}
+
+async function loadFindings(){
+  const res=await fetch('/api/findings');
+  allFindings=await res.json();
+  renderFindings(allFindings);
+  let svc=0,bkt=0,tak=0;
+  allFindings.forEach(f=>{if(f.type==='service')svc++;if(f.type==='bucket')bkt++;if(f.type==='takeover')tak++});
+  document.getElementById('modLive').textContent=svc;
+  document.getElementById('modBucket').textContent=bkt;
+  document.getElementById('modTakeover').textContent=tak;
+}
+
+function renderFindings(list){
+  document.getElementById('fCount').textContent=list.length;
+  if(!list.length){document.getElementById('fTable').innerHTML='<div class="empty">No findings.</div>';return}
+  let h='<table><tr><th>Type</th><th>Title</th><th>Details</th><th>Scan</th></tr>';
+  list.forEach(f=>{
+    const cls='tag-'+(f.type||'service');
+    let det=[];
+    if(f.url)det.push('<a class="link" href="'+f.url+'" target="_blank">'+f.url+'</a>');
+    if(f.provider)det.push(f.provider);
+    if(f.access)det.push(f.access);
+    if(f.status)det.push('HTTP '+f.status);
+    if(f.cname)det.push('CNAME: '+f.cname);
+    if(f.vulnerable===true)det.push('<span style="color:var(--red);font-weight:700">VULNERABLE</span>');
+    h+='<tr><td><span class="tag '+cls+'">'+(f.type||'?')+'</span></td><td style="color:var(--white)">'+
+      (f.title||'')+'</td><td style="font-family:var(--mono);font-size:11px">'+det.join(' &middot; ')+
+      '</td><td style="color:var(--dim);font-size:11px">'+(f.scan_time||'')+'</td></tr>';
+  });
+  h+='</table>';
+  document.getElementById('fTable').innerHTML=h;
+}
+
+function filterFindings(type){
+  switchTabTo('findings');
+  renderFindings(allFindings.filter(f=>f.type===type));
+}
+
+let allSubs=[];
+async function loadSubs(){
+  const url=activeTarget?'/api/subdomains?domain='+activeTarget:'/api/subdomains';
+  const res=await fetch(url);
+  allSubs=await res.json();
+  document.getElementById('subCnt').textContent=allSubs.length;
+  document.getElementById('subSearch').value='';
+  document.getElementById('chkAll').checked=false;
+  document.getElementById('btnDelSubs').style.display='none';
+  renderSubs(allSubs);
+}
+function renderSubs(subs){
+  if(!subs.length){document.getElementById('subList').innerHTML='<div class="empty">No subdomains match.</div>';return}
+  let h='';
+  subs.forEach(s=>{
+    const d=s.first_seen?new Date(s.first_seen).toLocaleDateString():'';
+    h+='<div class="sub-row"><input type="checkbox" class="chk sub-chk" value="'+s.host+'" onchange="updateDelBtn()"><span class="sub-host">'+s.host+'</span><span class="sub-meta">'+s.domain+' &middot; '+d+'</span></div>';
+  });
+  document.getElementById('subList').innerHTML=h;
+}
+function filterSubs(){
+  const q=document.getElementById('subSearch').value.toLowerCase();
+  renderSubs(allSubs.filter(s=>s.host.includes(q)));
+}
+function toggleAllSubs(){
+  const on=document.getElementById('chkAll').checked;
+  document.querySelectorAll('.sub-chk').forEach(c=>c.checked=on);
+  updateDelBtn();
+}
+function updateDelBtn(){
+  const n=document.querySelectorAll('.sub-chk:checked').length;
+  const btn=document.getElementById('btnDelSubs');
+  btn.style.display=n?'inline-block':'none';
+  btn.textContent='Delete '+n+' Selected';
+}
+async function deleteSelectedSubs(){
+  const hosts=[...document.querySelectorAll('.sub-chk:checked')].map(c=>c.value);
+  if(!hosts.length)return;
+  if(!confirm('Delete '+hosts.length+' subdomains?'))return;
+  await fetch('/api/subdomains/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({hosts})});
+  loadAll();
+}
+
+async function loadHistory(){
+  const res=await fetch('/api/scans');
+  const scans=await res.json();
+  if(!scans.length){document.getElementById('histList').innerHTML='<div class="empty">No scans yet.</div>';return}
+  let h='<table><tr><th>Time</th><th>File</th><th>Services</th><th>Buckets</th><th>Takeovers</th><th></th></tr>';
+  scans.forEach(s=>{
+    h+='<tr><td style="color:var(--white)">'+s.display+'</td><td class="sub-meta">'+s.file+'</td>'+
+      '<td><span class="tag tag-service">'+s.breakdown.service+'</span></td>'+
+      '<td><span class="tag tag-bucket">'+s.breakdown.bucket+'</span></td>'+
+      '<td><span class="tag tag-takeover">'+s.breakdown.takeover+'</span></td>'+
+      '<td><button class="btn btn-sm btn-danger" onclick="deleteScan(\''+s.file+'\')" title="Delete">&#x1f5d1;</button></td></tr>';
+  });
+  h+='</table>';
+  document.getElementById('histList').innerHTML=h;
+}
+async function deleteScan(f){
+  if(!confirm('Delete scan file '+f+'?'))return;
+  await fetch('/api/scans/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({file:f})});
+  loadAll();
+}
+async function deleteDomainData(){
+  if(!activeTarget)return;
+  if(!confirm('Delete ALL subdomains and remove target: '+activeTarget+'?'))return;
+  await fetch('/api/domain/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({domain:activeTarget})});
+  await loadTargets();
+  loadAll();
+}
+async function purgeAll(){
+  if(!confirm('PURGE ALL DATA? This deletes every subdomain and scan file. This cannot be undone.'))return;
+  await fetch('/api/purge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})});
+  loadAll();
+}
+
+function switchTab(el,name){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.tabpage').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('p-'+name).classList.add('on');
+}
+
+function switchTabTo(name){
+  document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('on');if(t.textContent.toLowerCase().includes(name.substring(0,4)))t.classList.add('on')});
+  document.querySelectorAll('.tabpage').forEach(p=>p.classList.remove('on'));
+  document.getElementById('p-'+name).classList.add('on');
+}
+
+async function exportJson(){
+  const res=await fetch('/api/findings');
+  const data=await res.json();
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='fast_recon_export.json';a.click();
+}
+
+function loadAll(){loadStats();loadFindings();loadSubs();loadHistory()}
+
+loadTargets().then(()=>loadAll());
+setInterval(loadAll,30000);
+</script>
+</body>
+</html>

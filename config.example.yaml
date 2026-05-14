@@ -1,0 +1,33 @@
+seeds_file: seeds.txt
+db_path: fast_recon.db
+
+webhook_url: ""
+
+concurrency: 20
+rate_limit: 10
+timeout: 120
+
+cloud_providers:
+  - aws
+  - azure
+  - gcp
+  - firebase
+
+output_dir: output
+
+permutation_suffixes:
+  - staging
+  - dev
+  - backup
+  - assets
+  - internal
+  - prod
+  - test
+  - data
+  - api
+  - cdn
+  - static
+  - logs
+  - media
+  - uploads
+  - private

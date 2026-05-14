@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fast-recon"
+version = "1.0.0"
+description = "Automated cloud asset monitoring pipeline"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "Subham Biswas", email = "shubhhacksu@proton.me"}]
+keywords = ["recon", "bug-bounty", "subdomain", "security", "cloud", "s3"]
+
+[project.urls]
+Homepage = "https://github.com/Shubhhacksu/fast-recon"
+Issues = "https://github.com/Shubhhacksu/fast-recon/issues"
+dependencies = [
+    "typer[all]>=0.12.0",
+    "pyyaml>=6.0",
+    "boto3>=1.34.0",
+    "flask>=3.0.0",
+    "dnspython>=2.6.0",
+    "requests>=2.31.0",
+    "rich>=13.7.0",
+]
+
+[project.scripts]
+fast-recon = "fast_recon.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
